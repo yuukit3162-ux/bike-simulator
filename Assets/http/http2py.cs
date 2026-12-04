@@ -12,7 +12,7 @@ using LLama.Sampling;
 using System.Collections.Generic;
 using System.Threading;
 
-public class LlamaChatManager : MonoBehaviour
+public class LlamaChatManager :
 {
     // 💡 ダウンロードしたGGUFモデルファイルのフルパスを指定してください
     [SerializeField] private string modelPath = @"C:\Users\g254303\AI-Models\llm-jp-3-1.8b-instruct-Q4_K_M.gguf";
@@ -69,6 +69,9 @@ public class LlamaChatManager : MonoBehaviour
             // テスト質問の実行
             canuseAI=true;
         }
+    }
+    public void input(string input){
+        DATA=executor.Context.Tokenize(input, addBos: false, special: true);
     }
 
     public async Task<List<LLamaToken>> putdata()

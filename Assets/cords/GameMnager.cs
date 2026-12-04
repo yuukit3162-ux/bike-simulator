@@ -85,8 +85,11 @@ public class GameMnager : MonoBehaviour
     private int PoliceCount;
     public Transform PoliceOfficePos;
     private float PoliceTime;
+    private var flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
 
     private bool muteki;
+
+    private LlamaChatManager _LlamaChatManager;
     // UIを表示
     private void ShowUI()
     {
@@ -114,7 +117,7 @@ public class GameMnager : MonoBehaviour
         offLights //夜間無灯火
     }
     // Start is called before the first frame update
-    void Start()
+    async void Start()
     {
         Debug.Log(ReverseItsfirsttime);
         UIsgroup.alpha = 1;
@@ -170,6 +173,10 @@ public class GameMnager : MonoBehaviour
         {
             nextTo();
         }
+        _LlamaChatManager = new LlamaChatManager()
+        while(1){
+            Debug.log(await _LlamaChatManager.putdata());
+        }
         //Vector3 pos = new Vector3(124, 102, -54);
         //GameObject obj = Instantiate(police, pos, Quaternion.identity);
         //subCarInfor(obj, pos, "police");
@@ -178,6 +185,10 @@ public class GameMnager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        _LlamaChatManager.input(string.Join(", ", this.GetType()
+            .GetFields(flags)
+            .Select(f => $"{f.Name}: {f.GetValue(this)}"));
+        )
         if (Input.GetKeyDown(KeyCode.A) && Input.GetKeyDown(KeyCode.M))
         {
             finishgame();
