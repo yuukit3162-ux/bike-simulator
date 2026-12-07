@@ -7,7 +7,7 @@ public class carMnager : MonoBehaviour
 {
     public GameObject[] games;
     [SerializeField] private GameObject[] spownpoint;
-    [SerializeField] private GameObject car;
+    [SerializeField] private GameObject[] car;
     public HashSet<GameObject> cars = new HashSet<GameObject>();
     public traficlightMnager traficlightMnager;
     // Start is called before the first frame update
@@ -30,10 +30,11 @@ public class carMnager : MonoBehaviour
     {
         Vector3 pos=spownpoint[Random.Range(0, spownpoint.Length)].transform.position;
         Vector3 target=spownpoint[Random.Range(0, spownpoint.Length)].transform.position;
+        int i = Random.Range(0, car.Length);
         GameObject NPC_Object;
         if (cars.Count <= 0)
         {
-            NPC_Object = Instantiate(car,pos,Quaternion.identity);
+            NPC_Object = Instantiate(car[i],pos,Quaternion.identity);
         }
         else
         {

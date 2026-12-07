@@ -4,7 +4,8 @@ using UnityEngine;
 
 public class nomalcar : MonoBehaviour
 {
-    private float speed = 10f;
+    [SerializeField]  private float speed = 10f;
+    
     // Start is called before the first frame update
     void Start()
     {

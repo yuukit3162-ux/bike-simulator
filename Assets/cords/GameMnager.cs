@@ -4,6 +4,8 @@ using System.Diagnostics.Tracing;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using System.Reflection;
+using System.Linq;
 
 public class GameMnager : MonoBehaviour
 {
@@ -85,11 +87,11 @@ public class GameMnager : MonoBehaviour
     private int PoliceCount;
     public Transform PoliceOfficePos;
     private float PoliceTime;
-    private var flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
+    private BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
 
     private bool muteki;
 
-    private LlamaChatManager _LlamaChatManager;
+    public http2py _LlamaChatManager;
     // UIを表示
     private void ShowUI()
     {
@@ -173,9 +175,9 @@ public class GameMnager : MonoBehaviour
         {
             nextTo();
         }
-        _LlamaChatManager = new LlamaChatManager()
-        while(1){
-            Debug.log(await _LlamaChatManager.putdata());
+        while(true){
+            Debug.LogWarning(await _LlamaChatManager.putdata());
+            await System.Threading.Tasks.Task.Delay(1000);
         }
         //Vector3 pos = new Vector3(124, 102, -54);
         //GameObject obj = Instantiate(police, pos, Quaternion.identity);
@@ -185,10 +187,16 @@ public class GameMnager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        _LlamaChatManager.input(string.Join(", ", this.GetType()
+        if (_LlamaChatManager == null)
+            return;
+
+        string data = string.Join(", ",
+            this.GetType()
             .GetFields(flags)
-            .Select(f => $"{f.Name}: {f.GetValue(this)}"));
-        )
+            .Select(f => $"{f.Name}: {f.GetValue(this)}")
+        );
+
+        _LlamaChatManager.input(data);
         if (Input.GetKeyDown(KeyCode.A) && Input.GetKeyDown(KeyCode.M))
         {
             finishgame();

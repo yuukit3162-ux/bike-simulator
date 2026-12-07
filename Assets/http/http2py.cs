@@ -11,8 +11,9 @@ using System.Runtime.InteropServices;
 using LLama.Sampling;
 using System.Collections.Generic;
 using System.Threading;
+using System.Linq;
 
-public class LlamaChatManager :
+public class http2py : MonoBehaviour
 {
     // 💡 ダウンロードしたGGUFモデルファイルのフルパスを指定してください
     [SerializeField] private string modelPath = @"C:\Users\g254303\AI-Models\llm-jp-3-1.8b-instruct-Q4_K_M.gguf";
@@ -50,7 +51,7 @@ public class LlamaChatManager :
                 sampler = new DefaultSamplingPipeline();
                 decoder = new StreamingTokenDecoder(executor.Context);
                 conversation = executor.Create();
-                baseTokens = executor.Context.Tokenize("あなたは優秀なアシスタントです。\n", addBos: true, special: true);
+                baseTokens = executor.Context.Tokenize("違反性の有無を判定して!\n", addBos: true, special: true);
                 conversation.Prompt(baseTokens);
                 await executor.Infer();
                 start = baseTokens.Length;
@@ -71,18 +72,24 @@ public class LlamaChatManager :
         }
     }
     public void input(string input){
+        if (!canuseAI) return;
         DATA=executor.Context.Tokenize(input, addBos: false, special: true);
     }
 
     public async Task<List<LLamaToken>> putdata()
     {
         if(!canuseAI) return null;
-        LLamaToken nextToken;
+        LLamaToken nextToken = 0;
         int back;
         List<LLamaToken> tokenHistory = new List<LLamaToken>();
         do{
-            LLamaToken[] data=Volatile.Read(ref DATA);
+            LLamaToken[] data=Volatile.Read(ref DATA).ToArray();
             back = data.Length;
+            if (data == null || back == 0)
+            {
+                await Task.Yield();
+                continue;
+            }
             conversation.Prompt(data);
             await executor.Infer();
             nextToken = conversation.Sample(sampler);

@@ -87,9 +87,8 @@ public class NPC_Nav : MonoBehaviour
         }
         if ((transform.position - target).magnitude < 10)
         {
-            
             mnager.cars.Add(gameObject);
-            this.gameObject.SetActive(false);
+            gameObject.SetActive(false);
             return;
         }
         //if (!agent.isOnNavMesh)
