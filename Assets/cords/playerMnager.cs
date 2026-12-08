@@ -54,6 +54,10 @@ public class playerMnager : MonoBehaviour
 
     void Update()
     {
+        if(GameMnager.Insector.GameStatus == "ED")
+        {
+            return;
+        }
         //WebSocketClient.webC.road_type = carway;
         //WebSocketClient.webC.move_inRight = carwayright;
 
@@ -127,7 +131,7 @@ public class playerMnager : MonoBehaviour
         if (gameObject.transform.position.y < 80f)
         {
             Debug.Log("落ちないためにリセット");
-            //playerReset();
+            playerReset();
         }
 
         if (GameMnager.Insector.PlayerReset && huzimi)//GameMnager

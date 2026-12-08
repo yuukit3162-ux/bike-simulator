@@ -85,7 +85,7 @@ public class NPC_Nav : MonoBehaviour
         if (CarCondition == 0) { 
             return;
         }
-        if ((transform.position - target).magnitude < 10)
+        if ((transform.position - target).magnitude < 10 || gameObject.transform.position.y < 90f)
         {
             mnager.cars.Add(gameObject);
             gameObject.SetActive(false);

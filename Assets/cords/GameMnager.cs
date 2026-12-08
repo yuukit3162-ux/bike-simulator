@@ -92,6 +92,8 @@ public class GameMnager : MonoBehaviour
     private bool muteki;
 
     public http2py _LlamaChatManager;
+    public Image black;
+    public CanvasGroup blcakcanvas;
     // UIを表示
     private void ShowUI()
     {
@@ -187,6 +189,15 @@ public class GameMnager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (GameMnager.Insector.GameStatus == "ED")
+        {
+            return;
+        }
+        if (Input.GetKeyDown(KeyCode.N))
+        {
+            Debug.LogWarning("ed?");
+            StartCoroutine(ED());
+        }
         if (_LlamaChatManager == null)
             return;
 
@@ -372,7 +383,7 @@ public class GameMnager : MonoBehaviour
     IEnumerator Fadeout(CanvasGroup canvas)
     {
         FadeoutB = true;
-        yield return new WaitForSeconds(1);
+        yield return new WaitForSeconds(5);
         counttime = 0f;
         while (canvas.alpha > 0)
         {
@@ -410,9 +421,16 @@ public class GameMnager : MonoBehaviour
         }
         if(GameStatus == "finish")
         {
-            ReverseItsfirsttime = true;
-            SenceEx.next();
-
+            if(stage == 3)
+            {
+                ReverseItsfirsttime = true;
+                ED();
+            }
+            else
+            {
+                ReverseItsfirsttime = true;
+                SenceEx.next();
+            }
         }
         if(GameStatus == "start")
         {
@@ -420,16 +438,12 @@ public class GameMnager : MonoBehaviour
             {
                 if (nextCount == 0)
                 {
-                    explain.text = "自転車には青色と緑色があって\n" +
-                        "青色:動きが遅いが倒れない、歩いているイメージ\n" +
-                        "緑色:動きが早いが倒れる";
+                    explain.text = "自転車には歩行状態(青)と\n" +
+                        "走行状態(緑)がある";
                 }
                 if (nextCount == 1)
                 {
-                    explain.text = "自転車の色はspaceキーでの変更\n" +
-                        "リスポーン時は青色\n" +
-                        "startボタンを\n" +
-                        "押してね";
+                    explain.text = "自転車の色はspaceキーで変更";
                 }
                 if (nextCount == 2)
                 {
@@ -471,6 +485,22 @@ public class GameMnager : MonoBehaviour
         }
         
     }
+    IEnumerator ED()
+    {
+        Debug.LogWarning("Edddddddd");
+        counttime = 0f;
+        while (blcakcanvas.alpha < 1)
+        {
+            counttime += Time.deltaTime;
+            float percentage = counttime / 2f;
+            blcakcanvas.alpha = Mathf.Lerp(0f, 1f, percentage);
+            yield return null;
+        }
+        Debug.Log("ED表示");
+        blcakcanvas.alpha = 1f;
+        SenceEx.next();
+    }
+
     public void startgame()//startbutton
     {
         if (stage == 0)
@@ -496,6 +526,20 @@ public class GameMnager : MonoBehaviour
             nextbutton.SetActive(false);
             UIsgroup.alpha = 1;
             startbutton.SetActive(true);
+        }
+        if (stage == 3)
+        {
+            //ED用です
+            //CountplsSetup();
+            StartCoroutine(Fadeout(blcakcanvas));
+            explain.text = "\n開発中";
+            explain2.text = "";
+            Risultgroup.alpha = 0;
+            nextbutton.SetActive(false);
+            UIsgroup.alpha = 0;
+            startbutton.SetActive(false);
+            GameStatus = "ED";//GameStatusがEDになっていないかもPOLICEが出現してしまう
+            return;
         }
         //if (stage == 3)何秒までゴールタイムアタック的な
         //if (stage == 4)ものを配達する
