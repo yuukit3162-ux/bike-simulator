@@ -94,6 +94,11 @@ public class GameMnager : MonoBehaviour
     public http2py _LlamaChatManager;
     public Image black;
     public CanvasGroup blcakcanvas;
+    public Text EDtext;
+    private AudioSource audioSource;
+    public AudioClip Rouya;
+    public AudioClip Click;
+    public AudioClip Keikoku;
     // UIを表示
     private void ShowUI()
     {
@@ -123,6 +128,20 @@ public class GameMnager : MonoBehaviour
     // Start is called before the first frame update
     async void Start()
     {
+        if(SenceMnager.itisED())
+        {
+            GameStatus = "ED";
+            //ED用です
+            //CountplsSetup();
+            StartCoroutine(Fadeout(blcakcanvas));
+            explain.text = "\n開発中";
+            explain2.text = "";
+            Risultgroup.alpha = 0;
+            nextbutton.SetActive(false);
+            UIsgroup.alpha = 0;
+            startbutton.SetActive(false);
+            return;
+        }
         Debug.Log(ReverseItsfirsttime);
         UIsgroup.alpha = 1;
         startbutton.SetActive(false);
@@ -132,6 +151,8 @@ public class GameMnager : MonoBehaviour
 
         Risultgroup.alpha = 0;
         Danger.alpha = 0f;
+
+        audioSource = GetComponent<AudioSource>();
 
         muteki = false;
         //DemoDanger.alpha = 0f;
@@ -177,10 +198,7 @@ public class GameMnager : MonoBehaviour
         {
             nextTo();
         }
-        while(true){
-            Debug.LogWarning(await _LlamaChatManager.putdata());
-            await System.Threading.Tasks.Task.Delay(1000);
-        }
+        
         //Vector3 pos = new Vector3(124, 102, -54);
         //GameObject obj = Instantiate(police, pos, Quaternion.identity);
         //subCarInfor(obj, pos, "police");
@@ -195,7 +213,6 @@ public class GameMnager : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.N))
         {
-            Debug.LogWarning("ed?");
             StartCoroutine(ED());
         }
         if (_LlamaChatManager == null)
@@ -318,6 +335,7 @@ public class GameMnager : MonoBehaviour
     {
         if (muteki)
             return;
+        audioSource.PlayOneShot(Rouya);
         GameOverCanvas.alpha = 1;
         StartCoroutine(Fadeout(GameOverCanvas));
         GameStatus = "Restart";
@@ -329,6 +347,7 @@ public class GameMnager : MonoBehaviour
     }
     private void guilty(float value)
     {
+        audioSource.PlayOneShot(Keikoku);
         //具体的な罪状
         ShowUI();
 
@@ -401,7 +420,8 @@ public class GameMnager : MonoBehaviour
     public void nextTo()//nextbutton
     {
         Debug.Log(GameStatus);
-        if(GameStatus == "Restart")
+        audioSource.PlayOneShot(Click);
+        if (GameStatus == "Restart")
         {
 
             explain.text = "違反したら警察が来るよ\n" +
@@ -487,7 +507,6 @@ public class GameMnager : MonoBehaviour
     }
     IEnumerator ED()
     {
-        Debug.LogWarning("Edddddddd");
         counttime = 0f;
         while (blcakcanvas.alpha < 1)
         {
@@ -503,6 +522,7 @@ public class GameMnager : MonoBehaviour
 
     public void startgame()//startbutton
     {
+        audioSource.PlayOneShot(Click);
         if (stage == 0)
         {
             CountplsSetup();
@@ -529,17 +549,8 @@ public class GameMnager : MonoBehaviour
         }
         if (stage == 3)
         {
-            //ED用です
-            //CountplsSetup();
-            StartCoroutine(Fadeout(blcakcanvas));
-            explain.text = "\n開発中";
-            explain2.text = "";
-            Risultgroup.alpha = 0;
-            nextbutton.SetActive(false);
-            UIsgroup.alpha = 0;
-            startbutton.SetActive(false);
-            GameStatus = "ED";//GameStatusがEDになっていないかもPOLICEが出現してしまう
-            return;
+           
+           
         }
         //if (stage == 3)何秒までゴールタイムアタック的な
         //if (stage == 4)ものを配達する

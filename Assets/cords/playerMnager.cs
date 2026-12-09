@@ -42,6 +42,7 @@ public class playerMnager : MonoBehaviour
     private Quaternion firstrotate;
 
     public LayerMask Carwaylayer;
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();

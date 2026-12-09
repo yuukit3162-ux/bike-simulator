@@ -5,7 +5,7 @@ using System.Linq;
 
 public class carMnager : MonoBehaviour
 {
-    public GameObject[] games;
+    //public GameObject[] games;
     [SerializeField] private GameObject[] spownpoint;
     [SerializeField] private GameObject[] car;
     public HashSet<GameObject> cars = new HashSet<GameObject>();

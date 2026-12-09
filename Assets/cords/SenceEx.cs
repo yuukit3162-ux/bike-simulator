@@ -8,4 +8,9 @@ public static class SenceMnager
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + delta);
     }
 
+    public static bool itisED()
+    {
+        return SceneManager.GetActiveScene().buildIndex == SceneManager.sceneCountInBuildSettings - 1;
+    }
+
 }

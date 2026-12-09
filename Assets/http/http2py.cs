@@ -29,7 +29,7 @@ public class http2py : MonoBehaviour
     private bool canuseAI = false;
     private LLamaToken[] baseTokens;
     private int start;
-    public LLamaToken[] DATA;
+    public LLamaToken[] DATA= {};
 
     async void Start()
     {
@@ -69,6 +69,11 @@ public class http2py : MonoBehaviour
             Debug.Log("[LLama] モデルの読み込みが完了しました！");
             // テスト質問の実行
             canuseAI=true;
+            while (true)
+            {
+                Debug.LogWarning(await putdata());
+                await System.Threading.Tasks.Task.Delay(1000);
+            }
         }
     }
     public void input(string input){
@@ -83,15 +88,26 @@ public class http2py : MonoBehaviour
         int back;
         List<LLamaToken> tokenHistory = new List<LLamaToken>();
         do{
-            LLamaToken[] data=Volatile.Read(ref DATA).ToArray();
-            back = data.Length;
-            if (data == null || back == 0)
+            var Raw = Volatile.Read(ref DATA);
+            if (Raw == null || Raw.Length == 0)
             {
                 await Task.Yield();
                 continue;
             }
+
+            LLamaToken[] data = Raw.ToArray();
+
+            back = data.Length;
+            while (conversation.RequiresInference)
+            {
+                await executor.Infer();
+            }
+
             conversation.Prompt(data);
-            await executor.Infer();
+            while (conversation.RequiresInference)
+            {
+                await executor.Infer();
+            }
             nextToken = conversation.Sample(sampler);
             conversation.Rewind(back);
             conversation.Prompt(nextToken);
