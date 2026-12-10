@@ -55,7 +55,11 @@ public class playerMnager : MonoBehaviour
 
     void Update()
     {
-        if(GameMnager.Insector.GameStatus == "ED")
+        if (Input.GetKeyDown(KeyCode.F11) || Input.GetKeyDown(KeyCode.Escape))
+        {
+            Screen.fullScreen = !Screen.fullScreen;
+        }
+        if (GameMnager.Insector.GameStatus == "ED")
         {
             return;
         }
@@ -391,10 +395,8 @@ public class playerMnager : MonoBehaviour
                 
                 if (localVel.z > maxJokouSpeed)
                 {
-                    Debug.Log(localVel + " 1 " + tt2);
                     localVel.z -= localVel.z - maxJokouSpeed;
                     rb.velocity = transform.TransformDirection(localVel);
-                    Debug.Log(localVel + " 2 " + tt2);
                 }
                 
                 rb.AddForce(tt2, ForceMode.Acceleration);//加速

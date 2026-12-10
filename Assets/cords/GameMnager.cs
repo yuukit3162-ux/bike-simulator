@@ -99,6 +99,8 @@ public class GameMnager : MonoBehaviour
     public AudioClip Rouya;
     public AudioClip Click;
     public AudioClip Keikoku;
+    public AudioClip CheckPoint;
+    public AudioClip Goal;
     // UIを表示
     private void ShowUI()
     {
@@ -253,6 +255,7 @@ public class GameMnager : MonoBehaviour
             }
             else
             {
+                audioSource.PlayOneShot(CheckPoint);
                 waypoints[Countwaypoints].SetActive(true);
                 arrowMnager.Gettarget(waypoints[Countwaypoints].transform);
                 //arrow2Mnager.Gettarget2(waypoints[Countwaypoints].transform);
@@ -444,7 +447,7 @@ public class GameMnager : MonoBehaviour
             if(stage == 3)
             {
                 ReverseItsfirsttime = true;
-                ED();
+                StartCoroutine(ED());
             }
             else
             {
@@ -588,13 +591,13 @@ public class GameMnager : MonoBehaviour
         violatcount = 0;
         resultpenlty.text = "総額:" + penaltyfloat + "円";
         ClearTimeText.text = "時間:" + ClearTime;
-        Debug.LogWarning(ClearTime);
         ClearTime = 0;
         Risultgroup.alpha = 1;
         nextbutton.SetActive(true);
     }
     void finishgame()
     {
+        audioSource.PlayOneShot(Goal);
         //playerを無敵に
         muteki = true;
         //できたリスト

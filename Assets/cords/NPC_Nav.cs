@@ -82,7 +82,7 @@ public class NPC_Nav : MonoBehaviour
             }
         }
 
-        if (CarCondition == 0) { 
+        if (CarCondition == 0) {
             return;
         }
         if ((transform.position - target).magnitude < 10 || gameObject.transform.position.y < 90f)
@@ -130,7 +130,6 @@ public class NPC_Nav : MonoBehaviour
             useNavMesh=false;
             end = hit3.position;
         }
-        Debug.Log(agent.SetDestination(end));
         if (agent.SetDestination(end))
         {
             // 3. 経路のすべての曲がり角（座標）の配列を取得
@@ -174,10 +173,8 @@ public class NPC_Nav : MonoBehaviour
 
             Vector3 moveforedV3 = transform.forward *movefored;
             Rigidbody.AddForce(moveforedV3, ForceMode.Acceleration);// - transform.right * localVel.x 
-            Debug.Log(moveforedV3);
             //↓すべるの対策
             Rigidbody.AddTorque(new Vector3(0, look_to_rotation_y * Mathf.Clamp(localVel.z, 0.1f, 1f), 0), ForceMode.Acceleration);
-            Debug.Log(agent.desiredVelocity);
             // コンソールに取得した座標の数を表示
             //Debug.Log($"経路のポイント数: {corners.Length}");
 
