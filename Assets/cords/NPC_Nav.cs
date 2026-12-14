@@ -40,6 +40,12 @@ public class NPC_Nav : MonoBehaviour
     {
         Vector3 Hosei = transform.position + new Vector3(0, 0, 0);
         Debug.DrawLine(Hosei, Hosei - transform.up*1.8f, Color.red);
+        if ((transform.position - target).magnitude < 10 || gameObject.transform.position.y < -20f)
+        {
+            mnager.cars.Add(gameObject);
+            gameObject.SetActive(false);
+            return;
+        }
         if (!Physics.Raycast(Hosei, -transform.up, 1.8f, groundlayer)) return;
         if (traficbool)
         {
@@ -81,16 +87,14 @@ public class NPC_Nav : MonoBehaviour
                 }
             }
         }
+        Debug.LogWarning("4");
 
         if (CarCondition == 0) {
-            return;
+            //return;
+            //止まる原因12/14
+            //意味がわからないaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
         }
-        if ((transform.position - target).magnitude < 10 || gameObject.transform.position.y < 90f)
-        {
-            mnager.cars.Add(gameObject);
-            gameObject.SetActive(false);
-            return;
-        }
+        
         //if (!agent.isOnNavMesh)
         //{
         //    Debug.LogWarning("車がNavMesh上にいません！");
@@ -130,8 +134,10 @@ public class NPC_Nav : MonoBehaviour
             useNavMesh=false;
             end = hit3.position;
         }
+        Debug.LogWarning("3");
         if (agent.SetDestination(end))
         {
+            Debug.LogWarning("2");
             // 3. 経路のすべての曲がり角（座標）の配列を取得
             Vector3[] corners = agent.path.corners;
             Vector3 dddd;
@@ -172,6 +178,7 @@ public class NPC_Nav : MonoBehaviour
             float look_to_rotation_y = Mathf.Clamp(look_to*5f - (Rigidbody.angularVelocity.y * 180f / Mathf.PI ), -handle, +handle);//
 
             Vector3 moveforedV3 = transform.forward *movefored;
+            Debug.LogWarning("1");
             Rigidbody.AddForce(moveforedV3, ForceMode.Acceleration);// - transform.right * localVel.x 
             //↓すべるの対策
             Rigidbody.AddTorque(new Vector3(0, look_to_rotation_y * Mathf.Clamp(localVel.z, 0.1f, 1f), 0), ForceMode.Acceleration);

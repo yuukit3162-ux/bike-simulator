@@ -101,6 +101,7 @@ public class GameMnager : MonoBehaviour
     public AudioClip Keikoku;
     public AudioClip CheckPoint;
     public AudioClip Goal;
+    public bool town;
     // UIを表示
     private void ShowUI()
     {
@@ -134,7 +135,7 @@ public class GameMnager : MonoBehaviour
         {
             GameStatus = "ED";
             //ED用です
-            //CountplsSetup();
+            Debug.LogWarning("EDが実行されました");
             StartCoroutine(Fadeout(blcakcanvas));
             explain.text = "\n開発中";
             explain2.text = "";
@@ -444,7 +445,7 @@ public class GameMnager : MonoBehaviour
         }
         if(GameStatus == "finish")
         {
-            if(stage == 3)
+            if(stage == 4)
             {
                 ReverseItsfirsttime = true;
                 StartCoroutine(ED());

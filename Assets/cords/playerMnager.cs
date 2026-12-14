@@ -133,7 +133,7 @@ public class playerMnager : MonoBehaviour
             JokouFreezeRotation();
             Jokou = true;
         }
-        if (gameObject.transform.position.y < 80f)
+        if (gameObject.transform.position.y < -20f)
         {
             Debug.Log("落ちないためにリセット");
             playerReset();

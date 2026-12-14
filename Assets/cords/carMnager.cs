@@ -17,14 +17,29 @@ public class carMnager : MonoBehaviour
     }
     IEnumerator RandomActionRoutine()
     {
-        while (true)
+        if (GameMnager.Insector.town == true)
         {
-            // 例：1秒〜5秒の間でランダムな時間を待つ
-            float waitTime = Random.Range(1f, 10f);
-            yield return new WaitForSeconds(waitTime);
-            // ここに実行したい処理を書く
-            spown();
+            while (true)
+            {
+
+                float waitTime = Random.Range(10f, 20f);
+                yield return new WaitForSeconds(waitTime);
+                // ここに実行したい処理を書く
+                spown();
+            }
         }
+        else
+        {
+            while (true)
+            {
+
+                float waitTime = Random.Range(1f, 10f);
+                yield return new WaitForSeconds(waitTime);
+                // ここに実行したい処理を書く
+                spown();
+            }
+        }
+        
     }
     void spown()
     {
